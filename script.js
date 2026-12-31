@@ -99,6 +99,8 @@ function playBackgroundMusic() {
             return;
         }
 
+        if (error.name === "AbortError" && backgroundMusic.paused) return;
+
         console.error("Background music playback failed.", error);
         musicHint.textContent = "เล่นเพลงไม่สำเร็จ";
         musicHint.hidden = false;
@@ -569,7 +571,7 @@ startScreen.addEventListener("pointerup", () => {
 });
 
 vinylRecord.addEventListener("click", () => {
-    if (backgroundMusic.paused) {
+    if (vinylRecord.getAttribute("aria-pressed") !== "true") {
         playBackgroundMusic();
         return;
     }
