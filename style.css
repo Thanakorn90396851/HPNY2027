@@ -1,0 +1,714 @@
+@import url('https://fonts.googleapis.com/css2?family=Courgette&display=swap');
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #050b20,
+        #0b1c3d,
+        #0b2a50
+    );
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.app,
+.screen {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.app {
+    position: relative;
+}
+
+.screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    z-index: 1;
+    animation: screen-enter 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.screen.leaving {
+    display: flex;
+    z-index: 2;
+    pointer-events: none;
+    animation: screen-exit 650ms ease-in both;
+}
+
+.start-screen {
+    background:
+        radial-gradient(circle at center, rgba(100, 214, 255, 0.14), transparent 35%),
+        linear-gradient(135deg, #050b20, #0b1c3d, #0b2a50);
+    cursor: pointer;
+}
+
+.start-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fade-in 1s ease-out;
+}
+
+.yellow {
+    color: #a9edff;
+    font-size: clamp(2rem, 7vw, 4rem);
+}
+
+.touch {
+    color: #c5d5e0;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    text-shadow: 0 0 8px rgba(146, 218, 255, 0.22);
+    animation: touch-pulse 2s ease-in-out infinite;
+}
+
+@keyframes touch-pulse {
+    0%,
+    100% {
+        opacity: 0.58;
+        transform: scale(1);
+        text-shadow: 0 0 6px rgba(146, 218, 255, 0.18);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+        text-shadow: 0 0 16px rgba(146, 218, 255, 0.65);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .touch {
+        animation: none;
+    }
+}
+
+.clock-screen {
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(36, 106, 190, 0.4), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(36, 150, 214, 0.16), transparent 55%),
+        linear-gradient(145deg, #050b20, #0c2146 55%, #06142d);
+}
+
+.clock-screen::before,
+.clock-screen::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(170, 223, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.clock-screen::before {
+    width: min(78vw, 680px);
+    aspect-ratio: 1;
+    box-shadow:
+        0 0 70px rgba(85, 215, 255, 0.08),
+        inset 0 0 70px rgba(85, 215, 255, 0.05);
+}
+
+.clock-screen::after {
+    width: min(92vw, 820px);
+    aspect-ratio: 1;
+    border-color: rgba(105, 190, 255, 0.1);
+}
+
+.clock {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.clock-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(88vw, 760px);
+    padding: clamp(2rem, 7vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
+    border: 1px solid rgba(192, 222, 255, 0.22);
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(21, 48, 91, 0.78), rgba(6, 18, 43, 0.88));
+    box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 42px rgba(85, 215, 255, 0.14);
+    animation: fade-in 1.2s ease-out;
+}
+
+.clock-kicker {
+    font-family: 'Courgette', cursive;
+    margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+    color: #aefcff;
+    font-size: clamp(0.75rem, 2.5vw, 0.95rem);
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-shadow: 0 0 14px rgba(85, 215, 255, 0.65);
+}
+
+.clock output {
+    color: #fff;
+    font-family: 'Courgette', cursive;
+    font-size: clamp(3rem, 13vw, 7.5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.55),
+        0 0 34px rgba(85, 215, 255, 0.35);
+}
+
+.clock-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 2rem;
+    color: #8cecff;
+    text-shadow: 0 0 12px rgba(85, 215, 255, 0.75);
+}
+
+.clock-divider span {
+    width: clamp(35px, 12vw, 90px);
+    height: 1px;
+    margin: 0;
+    background: linear-gradient(90deg, transparent, rgba(105, 210, 255, 0.8));
+}
+
+.clock-divider span:last-child {
+    transform: rotate(180deg);
+}
+
+.clock-message {
+    margin-top: 1rem;
+    color: rgba(205, 231, 255, 0.78);
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+@media (max-width: 480px) {
+    .clock-card {
+        border-radius: 22px;
+    }
+
+    .clock-kicker {
+        font-family: "Courier New", monospace;
+        font-size: clamp(0.65rem, 3vw, 0.85rem);
+        letter-spacing: 0.2em;
+    }
+}
+
+.clock-hint {
+    position: absolute;
+    bottom: 2rem;
+    color: #b8cce0;
+}
+
+.fireworks-screen {
+    background-image: url("image/star.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.fireworks-title {
+    position: relative;
+    z-index: 2;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(15px);
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.fireworks-title.is-visible {
+    visibility: visible;
+    animation: fade-in 1.5s ease-out both;
+}
+
+.fireworks-title p {
+    font-family: 'Courgette', cursive;
+    font-weight: 400;
+    font-size: clamp(2rem, 8vw, 5rem);
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow:
+        0 0 4px #ffffff,
+        0 0 10px #55d7ff,
+        0 0 20px #55d7ff,
+        0 0 40px #0099ff;
+}
+
+.fireworks-title h1 {
+    color: #a9edff;
+    font-size: clamp(5rem, 20vw, 12rem);
+    line-height: 1;
+}
+
+.restart-button {
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.9rem 1.4rem;
+    border: 2px solid #55d7ff;
+    border-radius: 8px;
+    background: rgba(8, 13, 37, 0.8);
+    color: #fff;
+    font: inherit;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(85, 215, 255, 0.5);
+}
+
+.restart-button:hover,
+.restart-button:focus-visible {
+    background: rgba(27, 86, 145, 0.9);
+    box-shadow: 0 0 22px rgba(85, 215, 255, 0.8);
+}
+
+.puzzle-screen,
+.memory-screen {
+    overflow: auto;
+    padding: 1.5rem 1rem;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(36, 106, 190, 0.3), transparent 48%),
+        linear-gradient(145deg, #050b20, #0b1c3d 55%, #06142d);
+}
+
+.memory-screen {
+    background:
+        linear-gradient(rgba(3, 10, 28, 0.66), rgba(3, 10, 28, 0.76)),
+        url("image/star.png") center / cover no-repeat,
+        #07152e;
+}
+
+.puzzle-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    padding: 0.75rem;
+}
+
+.puzzle-sky {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.memory-sky {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.puzzle-kicker {
+    margin-bottom: 0.55rem;
+    color: #a9edff;
+    font-family: 'Courgette', cursive;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 12px rgba(85, 215, 255, 0.55);
+}
+
+.puzzle-content h1 {
+    color: #e8f8ff;
+    font-size: clamp(1.35rem, 5vw, 2.2rem);
+    text-shadow: 0 0 16px rgba(85, 215, 255, 0.35);
+}
+
+.puzzle-instructions {
+    min-height: 1.5em;
+    margin: 0.5rem 0 1rem;
+    color: #d7eaff;
+    font-size: clamp(0.85rem, 2.8vw, 1rem);
+}
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(78vw, 50vh, 440px);
+    aspect-ratio: 1;
+    isolation: isolate;
+    position: relative;
+    margin: 0.25rem auto 0.75rem;
+    border: 1px solid rgba(164, 222, 255, 0.7);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 24px rgba(85, 190, 255, 0.2);
+}
+
+.puzzle-board.pieces-entering .puzzle-piece {
+    animation: puzzle-piece-pop 680ms cubic-bezier(0.16, 1.25, 0.3, 1) var(--piece-delay) both;
+}
+
+.puzzle-piece {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.puzzle-piece svg {
+    position: absolute;
+    top: -12%;
+    left: -12%;
+    width: 124%;
+    height: 124%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgba(20, 10, 25, 0.8));
+}
+
+.puzzle-piece.selected,
+.puzzle-piece:hover,
+.puzzle-piece:focus-visible {
+    z-index: 2;
+}
+
+.puzzle-piece.selected svg,
+.puzzle-piece:focus-visible svg {
+    filter:
+        drop-shadow(0 0 3px #e1fbff)
+        drop-shadow(0 0 8px #55d7ff);
+}
+
+.puzzle-board.is-assembled .puzzle-piece {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 550ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    pointer-events: none;
+}
+
+.photo-morph {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    padding: 7px 7px 27px;
+    border: 1px solid rgba(211, 240, 255, 0.95);
+    background: #f4faff;
+    opacity: 0;
+    transform: scale(0.72) rotate(-7deg);
+    transition:
+        opacity 450ms ease,
+        transform 750ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    pointer-events: none;
+}
+
+.photo-morph img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+}
+
+.photo-morph span {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    color: #42657a;
+    font-family: 'Courgette', cursive;
+    font-size: clamp(0.6rem, 2vw, 0.85rem);
+}
+
+.puzzle-board.is-assembled .photo-morph {
+    opacity: 1;
+    transform: scale(1.04) rotate(-2deg);
+    transition-delay: 100ms;
+}
+
+.puzzle-content.is-completing .puzzle-instructions,
+.puzzle-content.is-completing .puzzle-kicker,
+.puzzle-content.is-completing h1,
+.puzzle-content.is-completing .puzzle-shuffle-button {
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+
+.puzzle-shuffle-button {
+    border: 1px solid rgba(145, 207, 255, 0.6);
+    border-radius: 999px;
+    padding: 0.65rem 1.25rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2f5ff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.puzzle-shuffle-button:hover,
+.puzzle-shuffle-button:focus-visible {
+    background: rgba(85, 190, 255, 0.18);
+}
+
+.wish-board {
+    position: relative;
+    z-index: 2;
+    width: min(88vw, 700px);
+    min-height: clamp(390px, 62vh, 560px);
+    margin-top: clamp(12rem, 28vh, 16rem);
+    padding: clamp(11rem, 22vh, 13rem) clamp(1.25rem, 5vw, 3.5rem) 2.5rem;
+    overflow: visible;
+    border: 1px solid rgba(222, 242, 255, 0.9);
+    border-radius: 8px;
+    background:
+        linear-gradient(90deg, transparent 96%, rgba(75, 139, 192, 0.45) 96.5%, transparent 97%),
+        #edf6ff;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    animation: wish-board-rise 900ms cubic-bezier(0.2, 0.8, 0.25, 1) 120ms both;
+}
+
+.photo-polaroid {
+    position: absolute;
+    z-index: 2;
+    top: clamp(-115px, -14vh, -80px);
+    left: 50%;
+    width: clamp(165px, 31vw, 250px);
+    padding: 10px 10px 35px;
+    background: #fbfdff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+    transform: translateX(-50%) rotate(-4deg);
+    animation: photo-card-drop 900ms cubic-bezier(0.16, 1.18, 0.3, 1) 280ms both;
+}
+
+.photo-polaroid::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -13px;
+    left: calc(50% - 48px);
+    width: 96px;
+    height: 26px;
+    background: rgba(166, 220, 255, 0.78);
+    transform: rotate(-3deg);
+}
+
+.memory-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid rgba(56, 103, 137, 0.2);
+}
+
+.photo-caption {
+    margin-top: 7px;
+    color: #42657a;
+    font-family: 'Courgette', cursive;
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+
+.wish-copy {
+    text-align: center;
+}
+
+.wish-heading {
+    color: #243f5c;
+    font-family: 'Courgette', cursive;
+    font-size: clamp(1.35rem, 5vw, 2.2rem);
+    font-weight: 400;
+    opacity: 0;
+    animation: wish-text-rise 800ms ease-out 900ms both;
+}
+
+.wish-message {
+    margin-top: 1rem;
+    color: #384f66;
+    font-size: clamp(0.95rem, 3vw, 1.2rem);
+    line-height: 1.9;
+}
+
+.wish-message span {
+    display: block;
+    opacity: 0;
+    animation: wish-text-rise 850ms ease-out both;
+}
+
+.wish-message span:nth-child(1) {
+    animation-delay: 1.8s;
+}
+
+.wish-message span:nth-child(2) {
+    animation-delay: 2.25s;
+}
+
+.wish-message span:nth-child(3) {
+    animation-delay: 2.7s;
+}
+
+.wish-message span:nth-child(4) {
+    animation-delay: 3.15s;
+}
+
+.wish-message span:nth-child(5) {
+    animation-delay: 3.6s;
+}
+
+.wish-message span:nth-child(6) {
+    animation-delay: 4.05s;
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+}
+
+.spark {
+    --tx: 0px;
+    --ty: 0px;
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--spark-color);
+    box-shadow: 0 0 10px var(--spark-color);
+    animation: explode var(--duration) ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes screen-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes screen-exit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-12px) scale(1.01);
+    }
+}
+
+@keyframes puzzle-piece-pop {
+    0% {
+        opacity: 0;
+        transform: translate(var(--piece-x), var(--piece-y))
+            rotate(var(--piece-rotation)) scale(0.25);
+    }
+    72% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0) scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0) scale(1);
+    }
+}
+
+@keyframes wish-board-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(55px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes photo-card-drop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40px) rotate(12deg) scale(0.72);
+    }
+    72% {
+        opacity: 1;
+        transform: translate(-50%, 8px) rotate(-7deg) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(-4deg) scale(1);
+    }
+}
+
+@keyframes wish-text-rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen.active,
+    .screen.leaving,
+    .fireworks-title.is-visible,
+    .puzzle-board.pieces-entering .puzzle-piece,
+    .wish-board,
+    .photo-polaroid,
+    .wish-heading,
+    .wish-message span {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+    }
+}
