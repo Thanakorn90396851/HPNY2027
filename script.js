@@ -2,6 +2,9 @@ const screens = document.querySelectorAll(".screen");
 const startScreen = document.querySelector(".start-screen");
 const clockScreen = document.querySelector(".clock-screen");
 const countdownElement = document.querySelector("#countdown");
+const backgroundMusic = document.querySelector("#backgroundMusic");
+const vinylRecord = document.querySelector("#vinylRecord");
+const musicHint = document.querySelector("#musicHint");
 const sky = document.querySelector("#sky");
 const context = sky.getContext("2d");
 const fireworksScreen = document.querySelector(".fireworks-screen");
@@ -84,6 +87,32 @@ function startCountdown() {
 
         countdownElement.textContent = String(remaining);
     }, 1000);
+}
+
+function playBackgroundMusic() {
+    backgroundMusic.play().then(() => {
+        musicHint.hidden = true;
+    }).catch((error) => {
+        if (error.name === "NotAllowedError") {
+            musicHint.textContent = "แตะแผ่นเสียงเพื่อเปิดเพลง";
+            musicHint.hidden = false;
+            return;
+        }
+
+        console.error("Background music playback failed.", error);
+        musicHint.textContent = "เล่นเพลงไม่สำเร็จ";
+        musicHint.hidden = false;
+    });
+}
+
+function updateVinylState(isPlaying) {
+    vinylRecord.classList.toggle("is-playing", isPlaying);
+    vinylRecord.setAttribute("aria-pressed", String(isPlaying));
+    vinylRecord.setAttribute("aria-label", isPlaying ? "หยุดเพลง" : "เล่นเพลง");
+
+    if (isPlaying) {
+        musicHint.hidden = true;
+    }
 }
 
 function randomItem(items) {
@@ -534,8 +563,27 @@ function handlePuzzleSelection(event) {
 }
 
 startScreen.addEventListener("pointerup", () => {
+    playBackgroundMusic();
     showScreen(1);
     startCountdown();
+});
+
+vinylRecord.addEventListener("click", () => {
+    if (backgroundMusic.paused) {
+        playBackgroundMusic();
+        return;
+    }
+
+    backgroundMusic.pause();
+});
+
+backgroundMusic.addEventListener("playing", () => updateVinylState(true));
+backgroundMusic.addEventListener("pause", () => updateVinylState(false));
+backgroundMusic.addEventListener("ended", () => updateVinylState(false));
+backgroundMusic.addEventListener("error", () => {
+    console.error("Could not load the background music.", backgroundMusic.error);
+    musicHint.textContent = "เล่นไฟล์เพลงไม่ได้ในเบราว์เซอร์นี้";
+    musicHint.hidden = false;
 });
 
 if (document.querySelector(".fireworks-screen.active")) {
@@ -545,3 +593,5 @@ if (document.querySelector(".fireworks-screen.active")) {
 restartButton.addEventListener("click", openPuzzle);
 puzzleBoard.addEventListener("click", handlePuzzleSelection);
 shufflePuzzleButton.addEventListener("click", shufflePuzzle);
+
+playBackgroundMusic();

@@ -80,6 +80,76 @@ body {
     animation: touch-pulse 2s ease-in-out infinite;
 }
 
+.music-widget {
+    position: fixed;
+    right: clamp(0.75rem, 2vw, 1.5rem);
+    bottom: clamp(0.75rem, 2vw, 1.5rem);
+    z-index: 5;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+}
+
+.vinyl-record {
+    position: relative;
+    width: clamp(76px, 11vw, 104px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid rgba(220, 220, 230, 0.45);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #e6bd68 0 7%, #191920 7.5% 11%, transparent 11.5%),
+        repeating-radial-gradient(circle, #393943 0 1px, #15151c 2px 4px);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.vinyl-record::before {
+    position: absolute;
+    inset: 15%;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.vinyl-record::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #101015;
+    content: "";
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.vinyl-record.is-playing {
+    animation: vinyl-spin 2.8s linear infinite;
+}
+
+.vinyl-record:focus-visible {
+    outline: 3px solid #aefcff;
+    outline-offset: 4px;
+}
+
+.music-hint {
+    max-width: 13rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(145, 207, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(5, 11, 32, 0.9);
+    color: #e2f5ff;
+    font-size: 0.8rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
 @keyframes touch-pulse {
     0%,
     100% {
@@ -94,8 +164,15 @@ body {
     }
 }
 
+@keyframes vinyl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .touch {
+    .touch,
+    .vinyl-record.is-playing {
         animation: none;
     }
 }

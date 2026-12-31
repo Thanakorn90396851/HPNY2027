@@ -74,6 +74,20 @@
                 </div>
             </article>
         </section>
+
+        <div class="music-widget">
+            <p class="music-hint" id="musicHint" aria-live="polite" hidden></p>
+            <button
+                class="vinyl-record"
+                id="vinylRecord"
+                type="button"
+                aria-label="เล่นเพลง"
+                aria-pressed="false"
+            ></button>
+        </div>
+        <audio id="backgroundMusic" preload="auto" loop>
+            <source src="ตั้งใจรัก.mp3" type="audio/mpeg">
+        </audio>
     </main>
 
     <script src="script.js"></script>
