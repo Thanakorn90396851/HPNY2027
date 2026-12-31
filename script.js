@@ -417,7 +417,7 @@ function createPuzzlePiece(pieceIndex) {
     clipPath.setAttribute("d", pathData);
     clip.appendChild(clipPath);
     definitions.appendChild(clip);
-    image.setAttribute("href", "../image/meandyou.png");
+    image.setAttribute("href", "image/meandyou.png");
     image.setAttribute("x", String(-column * 100));
     image.setAttribute("y", String(-row * 100));
     image.setAttribute("width", "300");
